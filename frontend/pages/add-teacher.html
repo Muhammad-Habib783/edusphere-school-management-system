@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Teacher - EduSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            min-height: 100vh;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 20px 60px;
+        }
+        .form-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .form-card h2 {
+            color: #064E3B;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #D1FAE5;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #065F46;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #F0FDF4;
+            border: 1px solid #D1FAE5;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #064E3B;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5,150,105,0.2);
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+        .btn-save, .btn-cancel {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #059669, #0D9488);
+            color: white;
+        }
+        .btn-cancel {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(5,150,105,0.3);
+        }
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .form-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='/admin-dashboard'">
+        <div class="logo-3d"><img src="../icons/logo.png" alt="EduSphere" class="logo-img"></div>
+        <div class="logo-text"><div><span class="logo-edu">EDU</span><span class="logo-sphere">SPHERE</span></div><p>Teacher Form</p></div>
+    </div>
+    <div class="nav-links">
+        <span style="color: #059669;" id="welcomeUser">Welcome, Admin</span>
+        <button class="btn-login" id="logoutBtn">Logout →</button>
+    </div>
+</nav>
+
+<div class="form-container">
+    <div class="form-card">
+        <h2 id="formTitle">➕ Add New Teacher</h2>
+        <form id="teacherForm">
+            <input type="hidden" id="editTeacherId">
+            <div class="form-grid">
+                <div class="form-group"><label>Teacher Code *</label><input type="text" id="teacherCode" required></div>
+                <div class="form-group"><label>Full Name *</label><input type="text" id="teacherFullName" required></div>
+                <div class="form-group"><label>Qualification</label><input type="text" id="qualification"></div>
+                <div class="form-group"><label>Specialization</label><input type="text" id="specialization"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="teacherEmail"></div>
+                <div class="form-group"><label>Phone</label><input type="text" id="teacherPhone"></div>
+                <div class="form-group"><label>Username *</label><input type="text" id="teacherUsername" required></div>
+                <div class="form-group"><label>Password *</label><input type="password" id="teacherPassword" required></div>
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn-cancel" onclick="history.back()">Cancel</button>
+                <button type="submit" class="btn-save">Save Teacher</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:3000';
+
+    const userStr = localStorage.getItem('user');
+    if (!userStr) {
+        window.location.href = '/login';
+    } else {
+        const currentUser = JSON.parse(userStr);
+        if (currentUser.role !== 'Admin') {
+            window.location.href = '/login';
+        }
+        document.getElementById('welcomeUser').innerHTML = `Welcome, ${currentUser.username}`;
+    }
+
+    document.getElementById('logoutBtn').onclick = () => {
+        localStorage.clear();
+        window.location.href = '/login';
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const teacherId = urlParams.get('id');
+
+    if (teacherId) {
+        document.getElementById('formTitle').innerHTML = '✏️ Edit Teacher';
+        document.getElementById('teacherUsername').required = false;
+        document.getElementById('teacherPassword').required = false;
+        document.getElementById('teacherUsername').placeholder = 'Leave blank to keep current';
+        document.getElementById('teacherPassword').placeholder = 'Leave blank to keep current';
+
+        fetch(`${API_BASE}/api/teachers/${teacherId}`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.success && data.teacher) {
+                    const t = data.teacher;
+                    document.getElementById('editTeacherId').value = t.teacher_id;
+                    document.getElementById('teacherCode').value = t.teacher_code || '';
+                    document.getElementById('teacherFullName').value = t.full_name || '';
+                    document.getElementById('qualification').value = t.qualification || '';
+                    document.getElementById('specialization').value = t.specialization || '';
+                    document.getElementById('teacherEmail').value = t.email || '';
+                    document.getElementById('teacherPhone').value = t.phone || '';
+                }
+            })
+            .catch(() => alert('Error loading teacher data'));
+    }
+// submit form handler for add/edit
+    // Submit form
+document.getElementById('teacherForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const editId = document.getElementById('editTeacherId').value;
+    
+    const data = {
+        teacher_code: document.getElementById('teacherCode').value,
+        full_name: document.getElementById('teacherFullName').value,
+        qualification: document.getElementById('qualification').value,
+        specialization: document.getElementById('specialization').value,
+        email: document.getElementById('teacherEmail').value,
+        phone: document.getElementById('teacherPhone').value,
+        username: document.getElementById('teacherUsername').value,
+        password: document.getElementById('teacherPassword').value
+    };
+    
+    let url, method;
+    if (editId) {
+        url = `${API_BASE}/api/teachers/update/${editId}`;
+        method = 'PUT';
+        delete data.username;
+        delete data.password;
+    } else {
+        url = `${API_BASE}/api/teachers/add`;
+        method = 'POST';
+    }
+    
+    try {
+        const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const result = await res.json();
+        
+        if (result.success) {
+            alert(result.message);
+            window.location.href = '/admin-dashboard';
+        } else {
+            // FIX: Use result.message (not result.error)
+            const errorMsg = result.message || result.error || 'Something went wrong';
+            alert(errorMsg);
+        }
+    } catch(e) { 
+        console.error('Error:', e);
+        alert('Save failed: Could not connect to server'); 
+    }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header .logo-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+        }
+
+        .login-header .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .login-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #059669, #0D9488);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #064E3B;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            color: #064E3B;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 58px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: #064E3B;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+            line-height: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .password-toggle:hover,
+        .password-toggle:focus {
+            background: rgba(255, 255, 255, 0.5);
+            outline: none;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+            transform: scale(1.01);
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #059669, #0D9488);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            margin-top: 10px;
+        }
+
+        .btn-login-submit:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.4);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        .forgot-password a {
+            color: #059669;
+            font-size: 0.8rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .back-to-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-to-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-to-home a:hover {
+            color: #059669;
+            transform: translateX(-5px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(5, 150, 105, 0.2);
+        }
+
+        .divider span {
+            padding: 0 10px;
+        }
+
+        /* Reset Password Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .reset-modal {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            padding: 35px;
+            width: 90%;
+            max-width: 400px;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .reset-modal {
+            transform: scale(1);
+        }
+
+        .reset-modal h3 {
+            color: #064E3B;
+            margin-bottom: 10px;
+        }
+
+        .reset-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-reset {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #059669, #0D9488);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 10px;
+            color: #064E3B;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise-texture"></div>
+</div>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-icon">
+                <img src="../icons/logo.png" alt="EduSphere">
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your dashboard</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Select Role</label>
+                <select id="roleSelect" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Student">Student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <button type="button" id="passwordToggle" class="password-toggle" aria-label="Show password">
+                        <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="forgot-password">
+                <a id="forgotPasswordBtn">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-login-submit">Sign In →</button>
+
+            <div class="divider"><span>or</span></div>
+
+            <div class="back-to-home">
+                <a href="/">← Back to Home</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="resetModal" class="modal-overlay">
+    <div class="reset-modal">
+        <h3>Reset Password</h3>
+        <p>Enter your username and new password.</p>
+        
+        <div class="form-group">
+            <input type="text" id="resetUsername" placeholder="Username">
+        </div>
+        
+        <div class="form-group">
+            <input type="password" id="resetNewPassword" placeholder="New Password">
+        </div>
+        
+        <div class="form-group">
+            <input type="password" id="resetConfirmPassword" placeholder="Confirm Password">
+        </div>
+        
+        <div class="reset-buttons">
+            <button class="btn-cancel" id="cancelResetBtn">Cancel</button>
+            <button class="btn-reset" id="confirmResetBtn">Update Password</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DOM Elements
+    const loginForm = document.getElementById('loginForm');
+    const roleSelect = document.getElementById('roleSelect');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+    const resetModal = document.getElementById('resetModal');
+    const cancelResetBtn = document.getElementById('cancelResetBtn');
+    const confirmResetBtn = document.getElementById('confirmResetBtn');
+    const resetUsername = document.getElementById('resetUsername');
+    const resetNewPassword = document.getElementById('resetNewPassword');
+    const resetConfirmPassword = document.getElementById('resetConfirmPassword');
+
+    const API_BASE = 'http://localhost:3000';
+
+    // Show popup function
+    function showPopup(message, type) {
+        const popup = document.createElement('div');
+        popup.className = `popup popup-${type}`;
+        popup.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✗' : '⚠'}</span> ${message}`;
+        document.body.appendChild(popup);
+        setTimeout(() => popup.remove(), 3000);
+    }
+
+    function showLoading(show) {
+        let loader = document.getElementById('globalLoader');
+        if (show && !loader) {
+            loader = document.createElement('div');
+            loader.id = 'globalLoader';
+            loader.className = 'loader';
+            loader.innerHTML = '<div class="spinner"></div>';
+            document.body.appendChild(loader);
+        } else if (!show && loader) {
+            loader.remove();
+        }
+    }
+
+    // Handle Login
+    async function handleLogin(e) {
+        e.preventDefault();
+        
+        const role = roleSelect.value;
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!role) { showPopup('Please select a role', 'warning'); return; }
+        if (!username) { showPopup('Please enter username', 'warning'); return; }
+        if (!password) { showPopup('Please enter password', 'warning'); return; }
+
+        showLoading(true);
+
+        try {
+            const response = await fetch(`${API_BASE}/api/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role })
+            });
+            const data = await response.json();
+            showLoading(false);
+
+            if (data.success) {
+                localStorage.setItem('user', JSON.stringify(data.user));
+                showPopup('Login successful! Redirecting...', 'success');
+                setTimeout(() => { window.location.href = data.redirectUrl; }, 1000);
+            } else {
+                showPopup(data.message || 'Invalid credentials', 'error');
+            }
+        } catch (error) {
+            showLoading(false);
+            showPopup('Network error. Please try again.', 'error');
+        }
+    }
+
+    // Handle Reset Password
+    async function handleResetPassword() {
+        const username = resetUsername.value.trim();
+        const newPassword = resetNewPassword.value.trim();
+        const confirmPassword = resetConfirmPassword.value.trim();
+
+        if (!username) { showPopup('Enter username', 'warning'); return; }
+        if (!newPassword) { showPopup('Enter new password', 'warning'); return; }
+        if (newPassword !== confirmPassword) { showPopup('Passwords do not match', 'error'); return; }
+        if (newPassword.length < 4) { showPopup('Password must be at least 4 characters', 'warning'); return; }
+
+        showLoading(true);
+
+        try {
+            const response = await fetch(`${API_BASE}/api/reset-password`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, newPassword })
+            });
+            const data = await response.json();
+            showLoading(false);
+
+            if (data.success) {
+                showPopup('Password updated successfully!', 'success');
+                closeResetModal();
+                resetUsername.value = '';
+                resetNewPassword.value = '';
+                resetConfirmPassword.value = '';
+            } else {
+                showPopup(data.message || 'Failed to reset password', 'error');
+            }
+        } catch (error) {
+            showLoading(false);
+            showPopup('Network error', 'error');
+        }
+    }
+
+    function openResetModal() { resetModal.classList.add('active'); }
+    function closeResetModal() { resetModal.classList.remove('active'); }
+
+    const passwordToggle = document.getElementById('passwordToggle');
+    const passwordIconShow = `
+        <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+        </svg>
+    `;
+    const passwordIconHide = `
+        <svg viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <path d="M9.53 9.53a3.5 3.5 0 0 1 4.94 4.94" />
+            <path d="M14.47 14.47a3.5 3.5 0 0 1-4.94-4.94" />
+            <path d="M1 1l22 22" />
+        </svg>
+    `;
+
+    passwordToggle.addEventListener('click', () => {
+        const show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        passwordToggle.innerHTML = show ? passwordIconHide : passwordIconShow;
+        passwordToggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+
+    loginForm.addEventListener('submit', handleLogin);
+    forgotPasswordBtn.addEventListener('click', openResetModal);
+    cancelResetBtn.addEventListener('click', closeResetModal);
+    confirmResetBtn.addEventListener('click', handleResetPassword);
+    resetModal.addEventListener('click', (e) => { if (e.target === resetModal) closeResetModal(); });
+</script>
+</body>
+</html>

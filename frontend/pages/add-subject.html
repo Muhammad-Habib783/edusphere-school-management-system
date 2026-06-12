@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Subject - EduSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            min-height: 100vh;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 20px 60px;
+        }
+        .form-card {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .form-card h2 {
+            color: #064E3B;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #D1FAE5;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #065F46;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #F0FDF4;
+            border: 1px solid #D1FAE5;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #064E3B;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5,150,105,0.2);
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+        .btn-save, .btn-cancel {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #059669, #0D9488);
+            color: white;
+        }
+        .btn-cancel {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(5,150,105,0.3);
+        }
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .form-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo" onclick="window.location.href='/admin-dashboard'">
+        <div class="logo-3d"><img src="../icons/logo.png" alt="EduSphere" class="logo-img"></div>
+        <div class="logo-text"><div><span class="logo-edu">EDU</span><span class="logo-sphere">SPHERE</span></div><p>Subject Form</p></div>
+    </div>
+    <div class="nav-links">
+        <span style="color: #059669;" id="welcomeUser">Welcome, Admin</span>
+        <button class="btn-login" id="logoutBtn">Logout →</button>
+    </div>
+</nav>
+
+<div class="form-container">
+    <div class="form-card">
+        <h2 id="formTitle">➕ Add New Subject</h2>
+        <form id="subjectForm">
+            <input type="hidden" id="editSubjectId">
+            <div class="form-grid">
+                <div class="form-group"><label>Subject Name *</label><input type="text" id="subjectName" required></div>
+                <div class="form-group"><label>Subject Code</label><input type="text" id="subjectCode"></div>
+                <div class="form-group full-width"><label>Credit Hours</label><input type="number" id="creditHours" min="0" value="0"></div>
+            </div>
+            <div class="form-buttons">
+                <button type="button" class="btn-cancel" onclick="history.back()">Cancel</button>
+                <button type="submit" class="btn-save">Save Subject</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:3000';
+
+    const userStr = localStorage.getItem('user');
+    if (!userStr) {
+        window.location.href = '/login';
+    } else {
+        const currentUser = JSON.parse(userStr);
+        if (currentUser.role !== 'Admin') {
+            window.location.href = '/login';
+        }
+        document.getElementById('welcomeUser').innerHTML = `Welcome, ${currentUser.username}`;
+    }
+
+    document.getElementById('logoutBtn').onclick = () => {
+        localStorage.clear();
+        window.location.href = '/login';
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const subjectId = urlParams.get('id');
+
+    if (subjectId) {
+        document.getElementById('formTitle').innerHTML = '✏️ Edit Subject';
+        fetch(`${API_BASE}/api/subjects`)
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    const subject = data.subjects.find(s => s.subject_id === parseInt(subjectId, 10));
+                    if (subject) {
+                        document.getElementById('editSubjectId').value = subject.subject_id;
+                        document.getElementById('subjectName').value = subject.subject_name || '';
+                        document.getElementById('subjectCode').value = subject.subject_code || '';
+                        document.getElementById('creditHours').value = subject.credit_hours || 0;
+                    }
+                }
+            })
+            .catch(() => alert('Error loading subject data'));
+    }
+
+    document.getElementById('subjectForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editSubjectId').value;
+        const data = {
+            subject_name: document.getElementById('subjectName').value,
+            subject_code: document.getElementById('subjectCode').value,
+            credit_hours: parseInt(document.getElementById('creditHours').value, 10) || 0
+        };
+
+        const url = editId ? `${API_BASE}/api/subjects/update/${editId}` : `${API_BASE}/api/subjects/add`;
+        const method = editId ? 'PUT' : 'POST';
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            if (result.success) {
+                alert(result.message);
+                window.location.href = '/admin-dashboard';
+            } else {
+                alert('Error: ' + result.error);
+            }
+        } catch (e) {
+            alert('Save failed');
+        }
+    };
+</script>
+</body>
+</html>

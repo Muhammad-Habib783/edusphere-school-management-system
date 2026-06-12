@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSphere - Academic Information Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <style>
+        /* Fix for centered logo section */
+        .hero-with-centered-logo {
+            position: relative;
+        }
+        .logo-centered-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .logo-centered {
+            text-align: center;
+            pointer-events: auto;
+        }
+        .logo-centered .large-3d-logo {
+            margin: 0 auto;
+        }
+        /* Push other content down to make space for centered logo */
+        .hero-content-pushed {
+            padding-top: 240px;
+        }
+        @media (max-width: 768px) {
+            .hero-content-pushed {
+                padding-top: 200px;
+            }
+        }
+
+        /* Icons Grid Layout - Add this if not in common.css */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* Morph Icon Card */
+        .morph-icon-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            animation: floatCard 3s infinite ease-in-out;
+        }
+
+        .morph-icon-card:nth-child(1) { animation-delay: 0s; }
+        .morph-icon-card:nth-child(2) { animation-delay: 0.5s; }
+        .morph-icon-card:nth-child(3) { animation-delay: 1s; }
+        .morph-icon-card:nth-child(4) { animation-delay: 1.5s; }
+        .morph-icon-card:nth-child(5) { animation-delay: 2s; }
+
+        .morph-icon-card:hover {
+            transform: translateY(-8px) scale(1.08) rotate(2deg);
+            box-shadow: 0 20px 35px rgba(5, 150, 105, 0.25);
+            border-color: rgba(5, 150, 105, 0.6);
+        }
+
+        .morph-icon-card img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .morph-icon-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .morph-icon-card span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #064E3B;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 768px) {
+            .icons-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                max-width: 100%;
+            }
+            .morph-icon-card {
+                padding: 12px 10px;
+            }
+            .morph-icon-card img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* Centered Logo Text Styling */
+        .logo-centered h4 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #059669, #0D9488);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .logo-centered p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #065F46;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+    <div class="gradient-orb orb-4"></div>
+    <div class="grid-overlay"></div>
+    <div class="noise-texture"></div>
+</div>
+
+<!-- Navigation Bar -->
+<nav class="navbar" id="mainNavbar">
+    <div class="logo" onclick="window.location.href='/'">
+        <div class="logo-3d">
+            <img src="../icons/logo.png" alt="EduSphere" class="logo-img">
+        </div>
+        <div class="logo-text">
+            <div><span class="logo-edu">EDU</span><span class="logo-sphere">SPHERE</span></div>
+            <p>Academic Management</p>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#stats">Insights</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-login" id="loginBtn">Sign In →</button>
+    </div>
+</nav>
+
+<!-- Hero Section - Logo Centered Absolutely -->
+<section id="home" class="hero hero-with-centered-logo">
+    
+    <!-- CENTERED LOGO SECTION -->
+    <div class="logo-centered-wrapper" style="top: 90px;">
+        <div class="logo-centered">
+            <div class="large-3d-logo" style="margin: 0 auto; width: 180px; height: 180px;">
+                <img src="../icons/logo.png" alt="EduSphere Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <h4>EDUSPHERE</h4>
+            <p>Complete academic governance platform</p>
+        </div>
+    </div>
+    
+    <!-- Rest of the content -->
+    <div class="hero-container hero-content-pushed" style="padding-top: 320px;">
+        <div class="hero-content" style="margin-left: 50px;">
+            <span class="hero-badge">✨ Complete Academic Solution ✨</span>
+            <h1>Manage Your <span class="gradient-text">Institution</span> Seamlessly</h1>
+            <p>EduSphere provides a complete, secure, and intuitive platform for managing students, teachers, attendance, fees, exams, and results — all in one place.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="loginBtn2">Get Started →</button>
+                <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Features</button>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="stat-number stat-students">0</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-number stat-teachers">0</div>
+                    <div class="stat-label">Teachers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-number stat-classes">0</div>
+                    <div class="stat-label">Classes</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="icons-grid">
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-student.svg" alt="Students">
+                    <span>Students</span>
+                </div>
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-teacher.svg" alt="Teachers">
+                    <span>Teachers</span>
+                </div>
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-class.svg" alt="Classes">
+                    <span>Classes</span>
+                </div>
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-attendance.svg" alt="Attendance">
+                    <span>Attendance</span>
+                </div>
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-fee.svg" alt="Fees">
+                    <span>Fees</span>
+                </div>
+                <div class="morph-icon-card">
+                    <img src="../icons/icon-exam.svg" alt="Exams">
+                    <span>Exams</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="section-header">
+        <span class="supertitle">Comprehensive Features</span>
+        <h2>Everything You Need</h2>
+        <p>Purpose-built tools for academic management</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-student.svg" alt="Students"></div>
+            <h3>Student Management</h3>
+            <p>Complete student profiles, enrollment tracking, academic history, and parent/guardian information.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-teacher.svg" alt="Teachers"></div>
+            <h3>Teacher Management</h3>
+            <p>Manage teacher profiles, qualifications, specializations, and salary records.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-class.svg" alt="Classes"></div>
+            <h3>Class Management</h3>
+            <p>Create classes, assign teachers, manage sections, and track class-wise performance.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-attendance.svg" alt="Attendance"></div>
+            <h3>Attendance Tracking</h3>
+            <p>Mark daily attendance, generate reports, and receive low attendance alerts.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-fee.svg" alt="Fees"></div>
+            <h3>Fee Management</h3>
+            <p>Track fee payments, manage dues, generate receipts, and financial reports.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><img src="../icons/icon-exam.svg" alt="Exams"></div>
+            <h3>Exam & Results</h3>
+            <p>Manage exams, enter marks, calculate grades, and generate result cards.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section id="stats" class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number stat-students">0</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number stat-teachers">0</div>
+            <div class="stat-label">Faculty Members</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number stat-classes">0</div>
+            <div class="stat-label">Active Classes</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number stat-subjects">0</div>
+            <div class="stat-label">Subjects Offered</div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose EduSphere -->
+<section id="why" class="why-choose">
+    <div class="section-header">
+        <span class="supertitle">Why EduSphere</span>
+        <h2>Designed for Excellence</h2>
+        <p>Every interaction is crafted for maximum efficiency and user satisfaction</p>
+    </div>
+    <div class="why-choose-grid">
+        <div class="why-card">
+            <div class="why-icon">🔒</div>
+            <h3>Secure & Reliable</h3>
+            <p>Role-based access control and encrypted data storage.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">⚡</div>
+            <h3>Fast & Efficient</h3>
+            <p>Optimized workflows for quick task completion.</p>
+        </div>
+        <div class="why-card">
+            <div class="why-icon">🎨</div>
+            <h3>Modern Interface</h3>
+            <p>Glassmorphism design with smooth animations and morph effects.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-card">
+        <h2>Ready to Transform Your Institution?</h2>
+        <p>Join thousands of institutions using EduSphere for daily academic operations.</p>
+        <button class="btn-primary" id="ctaLoginBtn">Get Started →</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4>EduSphere</h4>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Academic Information Management System</p>
+        </div>
+        <div class="footer-col">
+            <h4>Platform</h4>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#stats">Insights</a>
+            <a href="#why">Why Us</a>
+        </div>
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="#">Documentation</a>
+            <a href="#">Support</a>
+            <a href="#">API Reference</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="#">support@edusphere.edu</a>
+            <a href="#">+92 300 1234567</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2025 EduSphere — Academic Information Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="../js/common.js"></script>
+</body>
+</html>
